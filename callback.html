@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Autenticando...</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+         background: #f5f5f5; display: flex; align-items: center;
+         justify-content: center; min-height: 100vh; }
+  .card { background: #fff; border-radius: 12px; padding: 2.5rem;
+          box-shadow: 0 2px 16px rgba(0,0,0,.08); width: 100%;
+          max-width: 420px; text-align: center; }
+  .icon { font-size: 2.5rem; margin-bottom: 1rem; }
+  h2 { font-size: 1.2rem; font-weight: 600; color: #111; margin-bottom: .5rem; }
+  p  { color: #666; font-size: .9rem; line-height: 1.5; }
+  .erro { color: #c0392b; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="icon" id="icon">⏳</div>
+  <h2 id="titulo">Autenticando com TagPlus...</h2>
+  <p id="msg">Redirecionando para o seu computador, aguarde.</p>
+</div>
+
+<script>
+  const params = new URLSearchParams(window.location.search);
+  const code   = params.get('code');
+  const error  = params.get('error');
+
+  if (error) {
+    document.getElementById('icon').textContent   = '❌';
+    document.getElementById('titulo').textContent = 'Erro na autenticação';
+    document.getElementById('msg').textContent    = 'Motivo: ' + error;
+    document.getElementById('msg').classList.add('erro');
+  } else if (code) {
+    // Redireciona para o servidor local com o código
+    const local = 'http://localhost:8080/callback?code=' + encodeURIComponent(code);
+    setTimeout(() => {
+      window.location.href = local;
+    }, 800);
+  } else {
+    document.getElementById('icon').textContent   = '⚠️';
+    document.getElementById('titulo').textContent = 'Parâmetros inválidos';
+    document.getElementById('msg').textContent    = 'Nenhum código de autorização foi recebido.';
+  }
+</script>
+</body>
+</html>
